@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@theme {
+  --color-background: #faf9f5;
+  --color-foreground: #131416;
+  --color-primary: #214cef;
+  --color-primary-foreground: white;
+  --color-ring: #214cef;
+  --color-muted-foreground: #545658;
+  --font-sans: DAOtext, Arial, sans-serif;
+  --font-display: DAOtitle, Impact, sans-serif;
+  --font-hand: DAOpen, cursive;
+}
