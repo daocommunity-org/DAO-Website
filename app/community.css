@@ -2514,6 +2514,17 @@ html:has(.archive dialog[open]) {
   font-weight: 400;
   fill: #111317;
 }
+.club .heroIntro {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6em 2cqw;
+}
+.club .slogan {
+  font-size: clamp(23px, 2.55cqw, 56px);
+  transform: rotate(-4deg);
+  white-space: nowrap;
+}
 .club .broadside p {
   max-width: 22em;
   font-size: clamp(19px, 1.83cqw, 42px);
@@ -3074,6 +3085,14 @@ html:has(.archive dialog[open]) {
   }
   .club .broadside h1 {
     margin: 0 0 4.2cqw -0.4cqw;
+  }
+  .club .heroIntro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .club .slogan {
+    font-size: clamp(24px, 6.5cqw, 34px);
+    transform: rotate(-2deg);
   }
   .club .broadside p {
     font-size: clamp(17px, 4.8cqw, 26px);

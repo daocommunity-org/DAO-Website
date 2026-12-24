@@ -2031,7 +2031,10 @@ function FutureHero({
             </text>
           </svg>
         </h1>
-        <p>{intro}</p>
+        <div className="heroIntro">
+          <p>{intro}</p>
+          <span className="pen slogan">DAO to the moon</span>
+        </div>
         <div className="start">
           <Button
             className="cta h-auto rounded-full"
