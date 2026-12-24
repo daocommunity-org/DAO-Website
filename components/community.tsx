@@ -607,7 +607,7 @@ const officers = [
   { name: "Vishal", role: "Technical Lead", group: "Leads" },
   { name: "Frank", role: "Projects Lead", group: "Leads" },
   { name: "Prajwal", role: "Research & Development Lead", group: "Leads" },
-  { name: "Baraath", role: "Design Lead", group: "Leads" },
+  { name: "Barath", role: "Design Lead", group: "Leads" },
   { name: "Balan", role: "Management & Outreach Lead", group: "Leads" },
   { name: "Niranjana", role: "Publicity Lead", group: "Leads" },
   { name: "Ravibala", role: "Sponsorship Lead", group: "Leads" },
