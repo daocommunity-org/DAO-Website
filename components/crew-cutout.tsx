@@ -37,7 +37,7 @@ const defaultCaption = "The DAO Community crew at VIT Chennai";
 export default function CrewCutout({
   style,
   title = true,
-  note = "That’s us!",
+  note = "DAO to the moon",
   caption = defaultCaption,
   ink = "#214cef",
   paper = "#faf9f5",
@@ -169,14 +169,14 @@ export default function CrewCutout({
             <path d="M87 36 68 5M61 57 8 34M54 80 22 87" />
           </svg>
           {note && (
-            <div className="scribble" aria-hidden="true">
-              <span className="widePrint">{note}</span>
-              <span className="narrow">
-                VIT
-                <br />
-                Chennai
-              </span>
-              <svg className="traced" viewBox="0 0 130 92" strokeWidth="4">
+            <div className="scribble">
+              <span>{note}</span>
+              <svg
+                aria-hidden="true"
+                className="traced"
+                viewBox="0 0 130 92"
+                strokeWidth="4"
+              >
                 <path
                   pathLength="1"
                   className="sketch"
