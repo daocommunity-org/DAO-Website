@@ -8,7 +8,6 @@ import {
   Prints,
   Resources,
   Impact,
-  BoardPasses,
   Partners,
   Questions,
   Contact,
@@ -45,9 +44,6 @@ export default function Home() {
         <Impact />
       </div>
       <CrewCutout />
-      <div className="club" id="board">
-        <BoardPasses />
-      </div>
       <div className="club" id="partners">
         <Partners />
       </div>

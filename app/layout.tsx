@@ -1,9 +1,9 @@
 import "./globals.css";
 import "./community.css";
 export const metadata = {
-  title: "The DAO Community — VIT Chennai",
+  title: "The DAO Community at VIT Chennai",
   description:
-    "Join VIT Chennai’s student-led blockchain and Web3 community. Explore learning guides, workshops and DeFy, our 24-hour hackathon.",
+    "The DAO Community is VIT Chennai’s Web3 club. Find workshops, photos, beginner guides and details about DeFy, our annual hackathon.",
   icons: { icon: "/images/rtdSA8siK0ZxzxBGq3phpl4opw.png" },
 };
 export default function RootLayout({

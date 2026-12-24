@@ -25,18 +25,10 @@ const email = "chennai.daocommunity@vit.ac.in",
   git = "https://github.com/daocommunity-org/",
   ig = "https://www.instagram.com/daocommunity_/";
 
-const nav = [
-  "About",
-  "Teams",
-  "Events",
-  "Gallery",
-  "Resources",
-  "Board",
-  "FAQ",
-];
+const nav = ["About", "Teams", "Events", "Gallery", "Resources", "FAQ"];
 
-const introText = "A student-led blockchain and Web3 community at VIT Chennai.";
-const registerURL = "https://unstop.com/o/d7bXJy5";
+const introText = "VIT Chennai’s student Web3 club.";
+const defyURL = "https://defy.daocommunity.in/";
 
 function Arrow({ down = false }: { down?: boolean }) {
   return (
@@ -65,19 +57,19 @@ const CTA = ({ href, label }: { href: string; label: string }) => (
 const activities = [
   [
     "Workshops",
-    "Start with a wallet and follow along as a student mentor walks through a smart contract. You can try our NFT workshop code at your own pace.",
+    "Set up a wallet, write a contract in Solidity and test it without spending real money.",
     solidity,
     "Solidity on the big screen",
   ],
   [
     "Hackathons",
-    "At DeFy, programmers, designers and business students have 24 hours to build a working prototype and pitch it to a panel.",
+    "At DeFy, teams demo their prototype and explain who would use it and how it could make money.",
     hackers,
     "A team at DeFy ’25",
   ],
   [
-    "Community writing",
-    "We write about what we’re learning, from how a transaction gets confirmed to what went wrong in a first deployment. Bring a draft to the team.",
+    "Blog",
+    "We publish tutorials and write about bugs we ran into while building our projects.",
     mentors,
     "Comparing notes at DeFy ’25",
   ],
@@ -112,9 +104,8 @@ function About() {
             VIT Chennai
             <Underline />
           </span>
-          , we teach each other how blockchains work. You can join us for your
-          first smart contract, then find teammates for DeFy, our annual
-          hackathon.
+          , we teach each other to write smart contracts. We also host DeFy, a
+          hackathon where teams have 24 hours to build and pitch a Web3 app.
         </p>
       </div>
       <div className="practice">
@@ -162,17 +153,14 @@ function EventTicket() {
       <h2>Upcoming events</h2>
       <div className="ticket">
         <div className="info">
-          <div className="date">9–10 Jan 2027　/　VIT Chennai</div>
+          <div className="date">9 &amp; 10 Jan 2027 · VIT Chennai</div>
           <h3>DeFy ’27</h3>
           <p className="bodycopy">
-            A 24-hour Web3 hackathon. Bring a team of 4–6 to build a prototype
-            and pitch your business idea. Entry is free.
+            Teams of four to six have 24 hours to build a prototype and pitch it
+            to the judges. Registration is closed.
           </p>
           <div className="actions">
-            <CTA href={registerURL} label="Register on Unstop" />
-            <a className="link" href="https://defy.daocommunity.in/">
-              Event details <Arrow />
-            </a>
+            <CTA href={defyURL} label="View event details" />
           </div>
         </div>
         <div className="strip">
@@ -291,7 +279,7 @@ function eventAlbums(
       title: "Blocktalk",
       date: "Oct 2025",
       items: [
-        reportPhoto("blocktalk-workshop", "The hands-on session"),
+        reportPhoto("blocktalk-workshop", "Workshop participants"),
         reportPhoto("blocktalk-speaker", "The speaker at Blocktalk"),
         reportPhoto("blocktalk-session", "A presentation at Blocktalk"),
       ],
@@ -417,9 +405,7 @@ function Photos({
             <button
               key={src}
               className={portrait ? "verticalShot" : undefined}
-              aria-label={
-                (poster ? "Play video — " : "Enlarge photo — ") + caption
-              }
+              aria-label={(poster ? "Play video " : "Enlarge photo ") + caption}
               onClick={() => {
                 pick(i);
                 box.current?.showModal();
@@ -522,8 +508,8 @@ function Impact() {
       <img src={crewPhoto} alt="" loading="lazy" />
       <strong>1,500+</strong>
       <div>
-        <h2>Community impact</h2>
-        <p>team submissions at DeFy ’26, the third edition of our hackathon.</p>
+        <h2>DeFy ’26</h2>
+        <p>team submissions.</p>
       </div>
     </section>
   );
@@ -541,7 +527,7 @@ const partners = [
 function Partners() {
   return (
     <section className="partners">
-      <h2>DeFy ’27 company partners</h2>
+      <h2>DeFy ’27 partners</h2>
       <div className="logos">
         {partners.map(([name, src, url]) => (
           <a key={name} href={url}>
@@ -559,8 +545,8 @@ function Contact() {
         <h2>Join the DAO</h2>
         <div>
           <p className="bodycopy">
-            Studying at VIT Chennai? Tell us what you’d like to work on and ask
-            about the next recruitment round.
+            Email us from your VIT account with your name, year and the team
+            you’d like to join.
           </p>
           <CTA
             href={mail + "?subject=Joining%20The%20DAO%20Community"}
@@ -574,7 +560,6 @@ function Contact() {
           ["Club archive", "archive"],
           ["Gallery", "gallery"],
           ["Start here", "resources"],
-          ["Our board", "board"],
           ["Partners", "partners"],
           ["FAQ", "faq"],
         ].map(([label, id]) => (
@@ -615,93 +600,6 @@ type Officer = {
   photo?: { src: string; alt?: string } | string;
   link?: string;
 };
-const defaults: Officer[] = [
-  [
-    "Ananya Rao",
-    "President",
-    "Leadership",
-    "Sets the club calendar and brings the teams together for DeFy. Talk to Ananya about a new campus collaboration.",
-    "Which ideas should make it onto next semester’s calendar?",
-  ],
-  [
-    "Arjun Nair",
-    "Vice President",
-    "Leadership",
-    "Pairs new members with project teams and checks in with the leads each week. Arjun can help you find a first project.",
-    "How do I find a teammate outside my department?",
-  ],
-  [
-    "Diya Menon",
-    "General Secretary",
-    "Leadership",
-    "Keeps meeting notes, room bookings and sign-ups in order. Diya knows the route from a rough proposal to a booked venue.",
-    "What does it take to host a workshop on campus?",
-  ],
-  [
-    "Kavin Raj",
-    "Treasurer",
-    "Leadership",
-    "Plans event budgets and keeps track of purchases. Kavin works with every team on what they need for an event.",
-    "How do we budget for a hackathon?",
-  ],
-  [
-    "Ishaan Shah",
-    "Technical Lead",
-    "Tech",
-    "Maintains club projects and runs code reviews. Ishaan can help you set up a development environment or pick a first issue.",
-    "Can we pair on my first pull request?",
-  ],
-  [
-    "Meera Krishnan",
-    "Research Lead",
-    "Tech",
-    "Turns dense protocol papers into reading sessions and small experiments. Meera collects questions for the next study group.",
-    "What should I read before trying Solidity?",
-  ],
-  [
-    "Tanvi Iyer",
-    "Design Lead",
-    "Creative",
-    "Designs the visual identity for club events and works with developers on interfaces. Bring a rough sketch to Tanvi’s next critique.",
-    "Could we test a new wallet interface with students?",
-  ],
-  [
-    "Ayaan Mathew",
-    "Social Media Lead",
-    "Creative",
-    "Plans announcements, short videos and event recaps. Ayaan coordinates the team behind the camera on hackathon night.",
-    "Can I help shoot the next event?",
-  ],
-  [
-    "Nila Suresh",
-    "Editorial Lead",
-    "Creative",
-    "Pairs writers with technical reviewers and edits the club blog. Nila can help turn your first project into a tutorial.",
-    "How do I pitch a story for the blog?",
-  ],
-  [
-    "Rohan Das",
-    "Events Lead",
-    "Operations",
-    "Runs the schedule from check-in to final pitches. Rohan matches volunteers to stage, registration and participant support roles.",
-    "Where can I volunteer at DeFy?",
-  ],
-  [
-    "Sana Ali",
-    "Partnerships Lead",
-    "Operations",
-    "Works with other student clubs, speakers and sponsors to plan joint sessions. Sana is the first stop for partnership ideas.",
-    "Could our clubs run a build night together?",
-  ],
-  [
-    "Aditya Sen",
-    "Community Lead",
-    "Operations",
-    "Welcomes new members and organises introductions across batches. Aditya gathers feedback after each workshop.",
-    "Is there a beginner group I can join?",
-  ],
-].map(([name, role, group, bio, note]) => ({ name, role, group, bio, note }));
-
 const colourWays = [
   "#b9d1ff",
   "#ffb897",
@@ -937,15 +835,7 @@ function Portrait({ person, i }: { person: Officer; i: number }) {
     </div>
   );
 }
-function BoardPasses({
-  people = defaults,
-  sample = true,
-  term = "2026–27",
-}: {
-  people?: Officer[];
-  sample?: boolean;
-  term?: string;
-}) {
+function BoardPasses({ people, term }: { people: Officer[]; term: string }) {
   const [tab, filter] = React.useState("All"),
     [idx, select] = React.useState(0);
   const modal = React.useRef<HTMLDialogElement>(null);
@@ -960,12 +850,7 @@ function BoardPasses({
     <section className="passes">
       <div className="row flex items-center justify-between gap-6">
         <h2>Our board</h2>
-        <p className="draft">
-          {sample
-            ? "Sample roster for " + term + ". "
-            : "Committee · " + term + ". "}
-          Open a pass to meet the person behind the role.
-        </p>
+        <p className="draft">{term}</p>
       </div>
       <div className="filter" role="group" aria-label="Filter board by team">
         {groups.map((g) => (
@@ -1026,7 +911,6 @@ function BoardPasses({
           <div className="person">
             <Portrait person={member} i={idx} />
             <div className="bio">
-              {sample && <p className="test">Sample profile · {term}</p>}
               <h3>{member.name}</h3>
               <b>{member.role}</b>
               <p>{member.bio}</p>
@@ -1099,7 +983,7 @@ const records = [
     "I ♥ Hackathon",
     "Dec 2024",
     "Chennai edition",
-    "Hack Club and The DAO Community brought teams to Kasturba Hall for a two-day build with a prize pool of over ₹80,000.",
+    "Teams spent two days building at Kasturba Hall. Hack Club and The DAO Community offered over ₹80,000 in prizes.",
     "#ffcebd",
     "#c12a11",
   ],
@@ -1348,43 +1232,43 @@ const tracks = [
   [
     "Technology",
     "Developer",
-    "Build the tools behind DeFy and help new members get their first smart contract running.",
-    "Run the NFT workshop app locally and write down the first step that trips you up.",
+    "Build the tools we use to collect submissions and judge projects at DeFy.",
+    "Sketch a form for teams to submit their demos. What would the judges need to see?",
     "#1c45e9",
   ],
   [
     "Design",
     "Designer",
-    "Give the next campus event a visual identity. Work on posters, stickers and interfaces with the web team.",
+    "Design event posters, stickers and pages for the club website.",
     "Take one of the club’s archived events and sketch a ticket for it.",
     "#cc401b",
   ],
   [
     "Editorial",
     "Writer",
-    "Interview teams, edit member stories and explain a technical idea in words a first-year student can follow.",
+    "Interview teams and edit tutorials for the club blog.",
     "Explain a wallet to a friend in 100 words. Ask which sentence they’d cut.",
     "#126147",
   ],
   [
     "Media",
     "Storyteller",
-    "Plan a shoot, record a quick interview and turn a day on campus into a story for our social channels.",
-    "Storyboard a 20-second recap of a workshop using just three shots.",
+    "Photograph workshops, interview teams and edit videos for Instagram.",
+    "Pick three shots that show what happened at a workshop.",
     "#663dba",
   ],
   [
     "Events",
     "Organiser",
-    "Help speakers, run check-in and make sure teams have what they need from the first briefing to the final pitch.",
-    "Draft a schedule for a 90-minute build session, including a break and two demos.",
+    "Book rooms, welcome speakers and help teams check in.",
+    "Plan a workshop with 90 minutes for coding, a break and two demos.",
     "#192333",
   ],
   [
     "Partnerships",
     "Connector",
-    "Find other student groups working on similar problems and pitch sessions we could run together.",
-    "Pick a club at VIT Chennai and write a short invitation to co-host an event.",
+    "Work with other clubs and sponsors to organise workshops and hackathons.",
+    "Write an invitation to another campus club for a joint workshop.",
     "#b12f5a",
   ],
 ];
@@ -1519,27 +1403,27 @@ function Teams() {
 const faq = [
   [
     "Can I join if I’ve never coded?",
-    "Yes. You can help run events, design an interface, edit the blog or photograph a workshop. If you want to code, ask to pair with someone at the next lab.",
+    "Yes. You can design posters, write for the blog, take photos or help run events. Beginners can also join our coding workshops.",
   ],
   [
     "How do I apply?",
-    "Email the team from your VIT address. Include your name, year and the group you’d like to try. The committee can tell you when recruitment opens and what to prepare.",
+    "Email us from your VIT account with your name, year and preferred team. We’ll let you know when recruitment opens.",
   ],
   [
     "Do I need a wallet or any crypto?",
-    "You don’t need either to contact the club. For a workshop, follow the setup notes for that session. Never share a recovery phrase or private key.",
+    "No. If a workshop needs a wallet, we’ll explain how to set one up. Never share your recovery phrase or private key.",
   ],
   [
     "Can I bring a project I’ve already started?",
-    "Yes. Send a short demo or repository link and describe what you need help with. For hackathons, check the event’s rules on pre-existing work.",
+    "Yes. Send us a demo or a link to your code and tell us where you’re stuck. Hackathons have their own entry rules.",
   ],
   [
-    "Where do I sign up for DeFy?",
-    "Open Upcoming events and use the Unstop link on the DeFy ticket. The organiser’s page has the registration deadline, eligibility and team requirements.",
+    "Can I still register for DeFy ’27?",
+    "Registration is closed. If your team has already registered, check the DeFy website for submission details.",
   ],
   [
-    "Can another club co-host a session?",
-    "Email a topic, a preferred week and the audience you have in mind. Tell us what your team can bring and what you need from ours.",
+    "Can we host a workshop together?",
+    "Yes. Email us your topic, preferred dates and who the workshop is for.",
   ],
 ];
 function Questions() {
@@ -1572,7 +1456,7 @@ function Resources() {
       <div>
         <h2>Start here</h2>
         <p className="bodycopy">
-          Choose a Web3 topic and try a beginner guide.
+          New to Web3? Start with Ethereum or try a transaction on Solana.
         </p>
       </div>
       <div className="books">
@@ -1591,8 +1475,8 @@ function Resources() {
           ],
           [
             "Ethereum.org",
-            "Zero-knowledge proofs",
-            "See how to prove a claim while keeping the details private.",
+            "ZK proofs",
+            "How do you prove your age without sharing your birthday?",
             "https://ethereum.org/zero-knowledge-proofs/",
           ],
         ].map(([source, title, desc, url], i) => (
@@ -1915,7 +1799,7 @@ function Badge({ mark, config }: { mark: string; config: Design }) {
                     <span className="eyelet" />
                     <span className="idline">
                       <span>VIT CHENNAI</span>
-                      <span>2026 — 27</span>
+                      <span>2026/27</span>
                     </span>
                     {tail("COMMUNITY PASS")}
                   </span>
@@ -1934,10 +1818,10 @@ function Badge({ mark, config }: { mark: string; config: Design }) {
                     <span>
                       24 hours to build and pitch.
                       <br />
-                      Teams of 4–6 · Free entry
+                      Teams of 4 to 6 · Free entry
                     </span>
                   </span>
-                  {tail("09–10 JAN 2027")}
+                  {tail("9 & 10 JAN 2027")}
                 </span>
               </span>
             </span>
@@ -1999,7 +1883,7 @@ function Film() {
     [mic, "DeFy pitch"],
     [hackers, "Team photo"],
     [mentors, "Conversations on the floor"],
-    [defy("hacking"), "A late-night code review"],
+    [defy("hacking"), "Code review at DeFy"],
     [stage, "Opening night"],
     [crewPhoto, "The DAO Community crew"],
     [solidity, "Solidity workshop"],
@@ -2016,7 +1900,7 @@ function Film() {
               set(i);
               viewer.current?.showModal();
             }}
-            aria-label={"Open photo — " + desc}
+            aria-label={"Open photo " + desc}
           >
             <img src={url} loading="lazy" alt={desc} />
           </button>
@@ -2461,7 +2345,7 @@ function Studio({
       link.href = u;
       link.click();
       setTimeout(() => URL.revokeObjectURL(u), 6000);
-      tell("Your PNG is ready. Your pass is now on the lanyard.");
+      tell("Pass saved.");
     });
   }
   return (
@@ -2516,8 +2400,8 @@ function Studio({
         >
           <h2>Make your pass</h2>
           <p>
-            A digital souvenir, made in your browser. It won’t sign you up or
-            register you for an event.
+            Save a copy for yourself. This pass doesn’t register you for an
+            event.
           </p>
           <label>
             Name or nickname
