@@ -25,7 +25,15 @@ const email = "chennai.daocommunity@vit.ac.in",
   git = "https://github.com/daocommunity-org/",
   ig = "https://www.instagram.com/daocommunity_/";
 
-const nav = ["About", "Teams", "Events", "Gallery", "Resources", "FAQ"];
+const nav = [
+  "About",
+  "Teams",
+  "Events",
+  "Gallery",
+  "Resources",
+  "Board",
+  "FAQ",
+];
 
 const introText = "VIT Chennai’s student Web3 club.";
 const defyURL = "https://defy.daocommunity.in/";
@@ -560,6 +568,7 @@ function Contact() {
           ["Club archive", "archive"],
           ["Gallery", "gallery"],
           ["Start here", "resources"],
+          ["Board", "board"],
           ["Partners", "partners"],
           ["FAQ", "faq"],
         ].map(([label, id]) => (
@@ -591,15 +600,19 @@ function Contact() {
   );
 }
 
-type Officer = {
-  name: string;
-  role: string;
-  group: string;
-  bio: string;
-  note?: string;
-  photo?: { src: string; alt?: string } | string;
-  link?: string;
-};
+const officers = [
+  { name: "Nitish Kumar", role: "Chairperson", group: "Leadership" },
+  { name: "Gayathri", role: "Vice Chairperson", group: "Leadership" },
+  { name: "Umesh", role: "General Secretary", group: "Leadership" },
+  { name: "Vishal", role: "Technical Lead", group: "Leads" },
+  { name: "Frank", role: "Projects Lead", group: "Leads" },
+  { name: "Prajwal", role: "Research & Development Lead", group: "Leads" },
+  { name: "Baraath", role: "Design Lead", group: "Leads" },
+  { name: "Balan", role: "Management & Outreach Lead", group: "Leads" },
+  { name: "Niranjana", role: "Publicity Lead", group: "Leads" },
+  { name: "Ravibala", role: "Sponsorship Lead", group: "Leads" },
+];
+
 const colourWays = [
   "#b9d1ff",
   "#ffb897",
@@ -608,251 +621,53 @@ const colourWays = [
   "#cec4fa",
   "#ffc3d6",
 ];
-function Drawing({ n }: { n: number }) {
-  const black = "#16191f",
-    cream = "#fffaf0",
-    blue = "#1e4bef";
-  const hair = n % 12,
-    long = [0, 2, 5, 6, 8, 10].includes(hair),
-    spec = [0, 3, 5, 7, 11].includes(hair),
-    cap = [4, 9].includes(hair);
-  const skin = [
-    "#f5bd8f",
-    "#bf7650",
-    "#df9468",
-    "#f8ca9a",
-    "#e6a36c",
-    "#9f5e44",
-  ][n % 6];
-  const shirt = [
-    blue,
-    cream,
-    black,
-    blue,
-    cream,
-    "#ff793e",
-    blue,
-    black,
-    cream,
-    blue,
-    black,
-    "#fbd149",
-  ][hair];
-  const top = [
-    "M76 90Q50 18 121 15Q178 8 166 93L155 76Q133 69 115 40Q108 61 77 67Z",
-    "M76 94L62 63Q47 48 66 39Q62 18 81 24Q87 6 105 16Q120 1 134 13Q159 7 162 28Q184 32 170 53L164 90L154 74L148 48Q136 60 121 51Q106 64 97 54L83 59Z",
-    "M72 88Q59 12 120 17Q174 15 166 88L157 85L150 59L128 60L121 45L120 60L83 60L79 90Z",
-    "M72 92L66 47L77 23Q117 1 158 27L168 54L162 88L153 77L150 52Q109 56 85 43L81 78Z",
-    "M72 91Q51 28 119 24Q180 21 167 91L155 79L147 58L130 62L87 52L81 83Z",
-    "M73 95C54 35 83 10 123 16Q177 17 167 89L160 90Q155 68 144 55Q118 67 91 45L78 87Z",
-    "M75 87Q55 25 101 22Q115 12 128 18Q172 16 168 88L157 80L150 54Q123 53 120 37Q119 53 87 56L81 85Z",
-    "M74 91L69 66L57 47L75 49L65 26L93 34L98 9L113 23L135 6L138 22L159 17L155 29L178 29L165 50L173 58L162 94L155 82L150 49L130 53L125 46L102 55L87 52L80 85Z",
-    "M75 93Q59 13 125 15Q180 23 162 99L151 84L145 41Q111 65 84 66L80 85Z",
-    "M73 91Q58 23 120 17Q172 26 165 96L155 85L145 42L80 55Z",
-    "M76 95Q53 26 110 19L144 17Q176 38 164 99L153 75Q130 64 103 34Q106 53 82 65Z",
-    "M73 88L63 43L69 44Q64 21 90 25Q114 1 153 20Q188 34 162 90L153 74L148 45Q133 59 85 58L80 86Z",
-  ];
+function Portrait({ name, i }: { name: string; i: number }) {
+  const initials = name
+    .split(" ")
+    .map((part) => part[0])
+    .join("");
   return (
-    <svg
-      viewBox="0 0 240 188"
+    <div
+      className="portrait"
       aria-hidden="true"
-      fill="none"
-      stroke={black}
-      strokeWidth="3"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      style={{ background: colourWays[i % colourWays.length] }}
     >
-      <g
-        transform={
-          "rotate(" +
-          [-4, 5, -3, 3, -6, 4, 3, -2, -5, 4, 2, -3][hair] +
-          " 120 94)"
-        }
-      >
-        {long && (
-          <path
-            fill={black}
-            d={
-              hair === 5
-                ? "M74 89Q61 34 102 26L156 47L159 124L75 130Z"
-                : hair === 2
-                  ? "M65 70Q65 19 118 23Q169 16 173 70L177 126Q128 147 61 124Z"
-                  : "M69 80Q64 27 119 20Q174 18 171 90Q170 114 192 154L52 165Q67 122 69 80Z"
-            }
-          />
-        )}
-        {hair === 5 && <circle cx="94" cy="23" r="21" fill={black} />}
-        {hair === 10 &&
-          [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
-            <circle
-              key={i}
-              cx={119 + 53 * Math.cos(i * 0.65)}
-              cy={85 + 51 * Math.sin(i * 0.65)}
-              r="24"
-              fill={black}
-            />
-          ))}
-        <path
-          fill={skin}
-          d="M102 104L101 137L73 151L120 177L168 145L138 135L137 104Z"
+      <svg viewBox="0 0 240 170">
+        <ellipse
+          cx="120"
+          cy="86"
+          rx="103"
+          ry="38"
+          transform="rotate(-23 120 86)"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
         />
-        <path fill={black} d="M102 110L137 107L138 128Q125 139 102 140Z" />
+        <text x="120" y="124" textAnchor="middle">
+          {initials}
+        </text>
         <path
-          fill={skin}
-          d="M78 81Q56 67 63 93Q69 107 82 101Q95 125 120 125Q146 126 158 100Q180 103 176 82Q173 74 161 80L159 60Q152 21 119 25Q75 25 78 81Z"
+          d="M198 15Q200 33 216 34Q200 36 198 54Q195 36 179 34Q195 33 198 15Z"
+          fill="currentColor"
         />
-        <path fill={black} d={top[hair]} />
-        {cap && (
-          <g>
-            <path
-              fill={hair === 4 ? blue : "#f55238"}
-              d="M65 50Q65 9 115 7Q162 4 167 48Q138 40 65 50Z"
-            />
-            <path
-              fill={hair === 4 ? cream : black}
-              d="M67 49Q144 31 188 56Q123 49 67 55Z"
-            />
-            <path d="M108 10Q121 12 119 43" />
-          </g>
-        )}
-        {hair === 8 && (
-          <path d="M70 53Q118 -8 165 45" stroke="#ff633e" strokeWidth="7" />
-        )}
-        <path d="M91 69Q100 65 107 68M131 68Q139 65 147 69" strokeWidth="3.5" />
-        {spec && (
-          <g strokeWidth="3.3">
-            <path d="M78 78L85 80M113 81Q120 77 127 81M154 80L162 77" />
-            {[99, 141].map((cx) =>
-              hair % 2 ? (
-                <rect
-                  key={cx}
-                  x={cx - 14}
-                  y="73"
-                  rx="6"
-                  width="28"
-                  height="19"
-                />
-              ) : (
-                <circle key={cx} cx={cx} cy="82" r="13" />
-              ),
-            )}
-          </g>
-        )}
-        {[100, 140].map((x) => (
-          <ellipse
-            key={x}
-            cx={x}
-            cy="81"
-            rx="2.3"
-            ry="3.8"
-            fill={black}
-            stroke="none"
-          />
-        ))}
-        <path strokeWidth="2.4" d="M119 83L115 94L122 95" />
-        {[1, 9, 11].includes(hair) && (
-          <path
-            fill={black}
-            d="M84 103Q118 137 155 101Q146 130 119 129Q94 126 84 103Z"
-          />
-        )}
-        <path
-          fill={hair % 3 === 1 ? cream : "none"}
-          d={
-            hair % 3 === 1
-              ? "M106 102Q118 105 134 101Q120 121 106 102Z"
-              : hair % 3 === 0
-                ? "M108 104Q119 114 131 103"
-                : "M112 106Q124 107 129 102"
-          }
-        />
-        {long &&
-          [71, 169].map((x) => (
-            <circle
-              key={x}
-              cx={x}
-              cy="104"
-              r="5"
-              fill="#ffe071"
-              strokeWidth="2.4"
-            />
-          ))}
-        {hair === 7 && (
-          <path
-            d="M72 81C52 -8 189 -15 166 87M68 81L70 104M169 80L169 103"
-            strokeWidth="9"
-            stroke={blue}
-          />
-        )}
-        <path
-          d="M23 207Q36 149 95 135Q117 159 144 135Q208 146 220 207Z"
-          fill={shirt}
-        />
-        {n % 3 === 0 ? (
-          <path
-            d="M97 132L117 146L95 162L80 140ZM140 132L119 146L142 164L158 140Z"
-            fill={cream}
-          />
-        ) : n % 3 === 1 ? (
-          <g>
-            <path
-              fill={shirt}
-              d="M70 143Q70 119 100 132L120 153L141 131Q178 119 169 147L120 166Z"
-            />
-            <path
-              d="M105 161L104 189M134 162L135 180"
-              stroke={shirt === black ? cream : black}
-            />
-          </g>
-        ) : (
-          <path
-            d="M90 141Q118 174 151 139"
-            stroke={shirt === black ? cream : black}
-            strokeWidth="5"
-          />
-        )}
-        {n % 3 !== 1 && (
-          <path
-            stroke={shirt === black || shirt === blue ? cream : blue}
-            d="M156 177l5-17m-11 6l17 5m-17 2l16-10m-13-1l10 14"
-            strokeWidth="3"
-          />
-        )}
-      </g>
-    </svg>
-  );
-}
-function Portrait({ person, i }: { person: Officer; i: number }) {
-  const src =
-    typeof person.photo === "string" ? person.photo : person.photo?.src;
-  return (
-    <div className="portrait" style={{ background: colourWays[i % 6] }}>
-      {src ? (
-        <img src={src} alt={person.name} loading="lazy" />
-      ) : (
-        <Drawing n={i} />
-      )}
+      </svg>
     </div>
   );
 }
-function BoardPasses({ people, term }: { people: Officer[]; term: string }) {
-  const [tab, filter] = React.useState("All"),
-    [idx, select] = React.useState(0);
+function BoardPasses() {
+  const term = "2026/27";
+  const [active, filter] = React.useState("All");
+  const [idx, select] = React.useState(0);
   const modal = React.useRef<HTMLDialogElement>(null);
-  const rows = people.filter((p) => p?.name && p?.role),
-    groups = [
-      "All",
-      ...Array.from(new Set(rows.map((p) => p.group).filter(Boolean))),
-    ],
-    active = groups.includes(tab) ? tab : "All",
-    member = rows[idx] || rows[0];
+  const groups = ["All", ...new Set(officers.map((person) => person.group))];
+  const member = officers[idx];
   return (
     <section className="passes">
       <div className="row flex items-center justify-between gap-6">
         <h2>Our board</h2>
         <p className="draft">{term}</p>
       </div>
-      <div className="filter" role="group" aria-label="Filter board by team">
+      <div className="filter" role="group" aria-label="Filter board by role">
         {groups.map((g) => (
           <button key={g} aria-pressed={active === g} onClick={() => filter(g)}>
             {g}
@@ -860,7 +675,7 @@ function BoardPasses({ people, term }: { people: Officer[]; term: string }) {
         ))}
       </div>
       <div className="idGrid" key={active}>
-        {rows.map((p, i) =>
+        {officers.map((p, i) =>
           active === "All" || p.group === active ? (
             <button
               type="button"
@@ -877,7 +692,7 @@ function BoardPasses({ people, term }: { people: Officer[]; term: string }) {
                 <span className="slot" />
                 <span>{term}</span>
               </span>
-              <Portrait person={p} i={i} />
+              <Portrait name={p.name} i={i} />
               <span className="passText">
                 <span>
                   <strong>{p.name}</strong>
@@ -891,7 +706,6 @@ function BoardPasses({ people, term }: { people: Officer[]; term: string }) {
           ) : null,
         )}
       </div>
-      {!rows.length && <p>The new board will be announced here.</p>}
       <dialog
         ref={modal}
         className="pop"
@@ -909,27 +723,21 @@ function BoardPasses({ people, term }: { people: Officer[]; term: string }) {
         </button>
         {member && (
           <div className="person">
-            <Portrait person={member} i={idx} />
+            <Portrait name={member.name} i={idx} />
             <div className="bio">
               <h3>{member.name}</h3>
               <b>{member.role}</b>
-              <p>{member.bio}</p>
-              {member.note && (
-                <>
-                  <span className="pen hint">Ask me</span>
-                  <p>{member.note}</p>
-                </>
-              )}
               <a
                 className="link"
                 href={
-                  member.link ||
                   mail +
-                    "?subject=" +
-                    encodeURIComponent("For the " + member.role)
+                  "?subject=" +
+                  encodeURIComponent(
+                    "For " + member.name + " (" + member.role + ")",
+                  )
                 }
               >
-                {member.link ? "View profile" : "Email the team"} <Arrow />
+                Email the team <Arrow />
               </a>
             </div>
           </div>
@@ -1230,53 +1038,51 @@ function Prints() {
 
 const tracks = [
   [
-    "Technology",
+    "Projects",
     "Developer",
-    "Build the tools we use to collect submissions and judge projects at DeFy.",
+    "Build a club tool",
+    "Build and maintain the tools we use at DeFy, from submission forms to judging dashboards.",
     "Sketch a form for teams to submit their demos. What would the judges need to see?",
     "#1c45e9",
   ],
   [
+    "Research & Development",
+    "Researcher",
+    "Test an idea",
+    "Read protocol documentation, try small experiments and share the results with the club.",
+    "Compare how Ethereum and Solana confirm a transaction. Draw each step.",
+    "#126147",
+  ],
+  [
     "Design",
     "Designer",
+    "Design the next event",
     "Design event posters, stickers and pages for the club website.",
     "Take one of the club’s archived events and sketch a ticket for it.",
     "#cc401b",
   ],
   [
-    "Editorial",
-    "Writer",
-    "Interview teams and edit tutorials for the club blog.",
-    "Explain a wallet to a friend in 100 words. Ask which sentence they’d cut.",
-    "#126147",
-  ],
-  [
-    "Media",
-    "Storyteller",
-    "Photograph workshops, interview teams and edit videos for Instagram.",
-    "Pick three shots that show what happened at a workshop.",
-    "#663dba",
-  ],
-  [
-    "Events",
+    "Management & Outreach",
     "Organiser",
-    "Book rooms, welcome speakers and help teams check in.",
-    "Plan a workshop with 90 minutes for coding, a break and two demos.",
+    "Run a workshop",
+    "Coordinate venues, speakers and volunteers, and plan events with other campus clubs.",
+    "Write an invitation to another club for a joint workshop.",
     "#192333",
   ],
   [
-    "Partnerships",
-    "Connector",
-    "Work with other clubs and sponsors to organise workshops and hackathons.",
-    "Write an invitation to another campus club for a joint workshop.",
-    "#b12f5a",
+    "Social Media",
+    "Creator",
+    "Cover a hackathon",
+    "Plan announcements, photograph workshops and edit videos for the club’s social accounts.",
+    "Pick three shots that show what happened at a workshop.",
+    "#663dba",
   ],
 ];
 function Teams() {
   const [chosen, set] = React.useState(0),
     [alias, type] = React.useState(""),
     [error, fail] = React.useState(false);
-  const [team, role, body, task, ink] = tracks[chosen];
+  const [team, role, headline, body, task, ink] = tracks[chosen];
   const name = alias.trim() || role;
   function save() {
     const c = document.createElement("canvas");
@@ -1305,7 +1111,7 @@ function Teams() {
     g.fillStyle = "white";
     g.font = "700 54px DAOtext, Arial";
     g.textAlign = "left";
-    g.fillText(team, 60, 817);
+    g.fillText(team, 60, 817, 685);
     g.textAlign = "right";
     g.fillText("The DAO Community", 1380, 817);
     c.toBlob((blob) => {
@@ -1323,8 +1129,8 @@ function Teams() {
   }
   return (
     <section className="teams pad">
-      <h2>Find your team</h2>
-      <div className="filter" role="group" aria-label="Explore teams">
+      <h2>Departments</h2>
+      <div className="filter" role="group" aria-label="Explore departments">
         {tracks.map(([label], i) => (
           <button
             key={label}
@@ -1337,18 +1143,7 @@ function Teams() {
       </div>
       <div className="try">
         <div className="role" aria-live="polite" key={team}>
-          <h3>
-            {
-              [
-                "Build a club tool",
-                "Design the next event",
-                "Write for the blog",
-                "Cover a hackathon",
-                "Run a workshop",
-                "Bring clubs together",
-              ][chosen]
-            }
-          </h3>
+          <h3>{headline}</h3>
           <p className="bodycopy">{body}</p>
           <b className="pen">Try this first</b>
           <p className="bodycopy">{task}</p>
@@ -1358,7 +1153,7 @@ function Teams() {
               "?subject=" +
               encodeURIComponent("Joining the " + team + " team")
             }
-            label={"Ask about " + team.toLowerCase()}
+            label="Email the team"
           />
         </div>
         <div className="maker">
@@ -1956,7 +1751,7 @@ function FutureHero({
 }) {
   const [config, apply] = React.useState<Design>({
     label: "",
-    team: "Technology",
+    team: tracks[0][0],
     tone: 0,
     bot: 0,
   });
@@ -2419,9 +2214,9 @@ function Studio({
             />
           </label>
           <label>
-            Team
+            Department
             <select
-              aria-label="Choose a team"
+              aria-label="Choose a department"
               value={team}
               onChange={(e) => {
                 pick(e.target.value);
